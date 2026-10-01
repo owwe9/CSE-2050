@@ -22,17 +22,17 @@ class LinkedList():
         return self._len
     def get_head(self):
         """Returns the node that is the head of the link list"""
-        return self._head
+        if self._head is None:
+            return None
+        return self._head.item
     def get_tail(self):
         """Returns the node that is the tail of the link list"""
-        return self._tail
+        if self._tail is None:
+            return None
+        return self._tail.item
     def add_last(self, item):
         """Uses an item input to constuct a new node and put it at the end of the link list"""
-        if isinstance(item, Node):
-            node = item
-            node.link = None
-        else:
-            node = Node(item)
+        node = Node(item)
         if self._head is None:
             self._head = node
             self._tail = node
@@ -42,11 +42,7 @@ class LinkedList():
         self._len += 1
     def add_first(self, item):
         """Uses an item input to constuct a new node and put it at the start of the link list"""
-        if isinstance(item, Node):
-            node = item
-            node.link = self._head
-        else:
-            node = Node(item, self._head)
+        node = Node(item, self._head)
         self._head = node
         if self._tail is None:
             self._tail = node
@@ -55,25 +51,26 @@ class LinkedList():
         """Removes the last link/tail in the link list and returns it"""
         if self._head is None:
             raise RuntimeError("Cannot remove from an empty LinkedList")
-        removed_item = self._tail.item
         if self._head == self._tail:
+            removed_node = self._head
             self._head = None
             self._tail = None
         else:
-            temp = self._head
-            while temp.link != self._tail:
-                temp = temp.link
-            temp.link = None
-            self._tail = temp
+            current = self._head
+            while current.link != self._tail:
+                current = current.link
+            removed_node = self._tail
+            current.link = None
+            self._tail = current
         self._len -= 1
-        return removed_item
+        return removed_node.item
     def remove_first(self):
         """Removes the first link/head in the link list and returns it"""
         if self._head is None:
             raise RuntimeError("Cannot remove from an empty LinkedList")
-        removed_item = self._head.item
+        removed_node = self._head
         self._head = self._head.link
-        self._len -= 1
         if self._head is None:
             self._tail = None
-        return removed_item
+        self._len -= 1
+        return removed_node.item
