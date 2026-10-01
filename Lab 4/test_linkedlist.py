@@ -29,9 +29,10 @@ class TestLinkedList(unittest.TestCase):
         self.l.add_first(24)
         self.assertEqual(self.l.get_head().item, 24)
     def test_remove_last(self):
-        self.l.remove_last()
-        self.assertEqual(self.l.get_head().item, 10)
+        node = self.l.remove_last()
+        self.assertEqual(node.item, 18)
     def test_remove_first(self):
-        self.l.remove_first()
-        self.assertEqual(self.l.get_tail().item, 18)
-unittest.main()
+        node = self.l.remove_first()
+        self.assertEqual(node.item, 10)
+if __name__ == '__main__':
+    unittest.main()

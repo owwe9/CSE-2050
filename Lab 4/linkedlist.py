@@ -28,8 +28,11 @@ class LinkedList():
         return self._tail
     def add_last(self, item):
         """Uses an item input to constuct a new node and put it at the end of the link list"""
-        node = item if isinstance(item, Node) else Node(item)
-        node.link = None
+        if type(item) == Node:
+            node = item
+            node.link = None
+        else:
+            node = Node(item)
         if self._head is None:
             self._head = node
             self._tail = node
@@ -39,8 +42,11 @@ class LinkedList():
         self._len += 1
     def add_first(self, item):
         """Uses an item input to constuct a new node and put it at the start of the link list"""
-        node = item if isinstance(item, Node) else Node(item)
-        node.link = self._head
+        if type(item) == Node:
+            node = item
+            node.link = self._head
+        else:
+            node = Node(item, self._head)
         self._head = node
         if self._tail is None:
             self._tail = node
@@ -49,7 +55,7 @@ class LinkedList():
         """Removes the last link/tail in the link list and returns it"""
         if self._head is None:
             raise RuntimeError("Cannot remove from an empty LinkedList")
-        removed_item = self._tail.item
+        removed_node = self._tail
         if self._head == self._tail:
             self._head = None
             self._tail = None
@@ -60,14 +66,30 @@ class LinkedList():
             temp.link = None
             self._tail = temp
         self._len -= 1
-        return removed_item
+        removed_node.link = None
+        return removed_node
     def remove_first(self):
         """Removes the first link/head in the link list and returns it"""
         if self._head is None:
             raise RuntimeError("Cannot remove from an empty LinkedList")
-        removed_item = self._head.item
+        removed_node = self._head
         self._head = self._head.link
         self._len -= 1
         if self._head is None:
             self._tail = None
-        return removed_item
+        removed_node.link = None
+        return removed_node
+i = [1, 3, 56, 23]
+l = LinkedList(i)
+print(len(l))
+print(l.get_head())
+print(l.get_tail())
+l.add_last(13)
+print(l.get_tail())
+print(len(l))
+l.remove_first()
+print(l.get_head())
+print(len(l))
+l.remove_last()
+print(l.get_tail())
+print(len(l))
