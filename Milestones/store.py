@@ -50,5 +50,11 @@ class Store():
             self.order_queue.enqueue(self.orders[-1])
             self.find_customer(customer_id).get_cart().clear()
     def process_next_order(self):
-
+        order = self.order_queue.dequeue()
+        order.set_status("PROCESSING")
+        return order
     def get_order_history(self):
+        l = []
+        for o in self.processed:
+            l.append(o)
+        return l
