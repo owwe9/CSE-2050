@@ -34,7 +34,7 @@ class LinkedList():
     def remove_first(self):
         '''Removes the Node at the start of the linked list by unlinking it'''
         if self._head is None:
-            raise RuntimeError("Cannot remove from an empty LinkedList")
+            return None
         removed_node = self._head
         self._head = self._head.next
         if self._head is None:

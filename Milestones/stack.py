@@ -9,6 +9,8 @@ class Stack():
         self.linkedlist.add_first(item)
     def pop(self):
         '''Removes the item from the top of the stack and returns it'''
+        if self.linkedlist.size()==0:
+            return None
         t = self.linkedlist.get_first()
         self.linkedlist.remove_first()
         return t

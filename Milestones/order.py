@@ -4,7 +4,7 @@ class Order():
     '''Creates an order object that stracks the items, id, customer, and the status of the order'''
     def __init__(self, order_id: str, customer: Customer, items: list[Product]):
         '''Initializes values and sets the status to pending'''
-        self.order_id = f"{int(order_id):O2d}"
+        self.order_id = f"O{order_id}"
         self.customer = customer
         self.items = items
         self.status = "PENDING"
