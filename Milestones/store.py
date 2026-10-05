@@ -47,8 +47,6 @@ class Store():
         return None
     def get_orders(self):
         '''Returns a list of the orders'''
-        for o in self.order_queue:
-            self.orders.append(o)
         return self.orders
     def checkout(self, customer_id: str):
         '''Gets the customers items, creates an order and clears their cart'''
