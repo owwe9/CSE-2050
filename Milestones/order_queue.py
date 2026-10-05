@@ -1,5 +1,5 @@
 from linked_list import LinkedList
-class OrderedQueue():
+class OrderQueue():
     '''Queue type object used by Store object to keep track of queued orders'''
     def __init__(self):
         '''Creates a linked list to use to have the fuctionality of a queue'''

@@ -1,7 +1,7 @@
 from product import Product
 from customer import Customer
 from order import Order
-from order_queue import OrderedQueue
+from order_queue import OrderQueue
 from stack import Stack
 import copy
 class Store():
@@ -12,7 +12,7 @@ class Store():
         self.customers= []
         self.products = []
         self.orders = []
-        self.order_queue = OrderedQueue()
+        self.order_queue = OrderQueue()
         self.processed = Stack()
         self.order_count = 0
     def add_product(self, product:Product):
