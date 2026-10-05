@@ -1,4 +1,4 @@
-from Milestones.linked_list import LinkedList
+from linked_list import LinkedList
 class OrderedQueue():
     '''Queue type object used by Store object to keep track of queued orders'''
     def __init__(self):
@@ -9,9 +9,12 @@ class OrderedQueue():
         self.linkedlist.add_last(item)
     def dequeue(self):
         '''Removes the first item from the linked list and returns it'''
-        t = self.linkedlist.get_first()
-        self.linkedlist.remove_first()
-        return t
+        if self.linkedlist.size() > 0:
+            t = self.linkedlist.get_first()
+            self.linkedlist.remove_first()
+            return t
+        else:
+            return None
     def peek(self):
         '''Returns the first item in the linked list'''
         return self.linkedlist.get_first()

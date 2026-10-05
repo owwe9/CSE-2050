@@ -13,7 +13,7 @@ class LinkedList():
         '''Returns the Node at the start of the linked list(or None if its empty)'''
         if self._head is None:
             return None
-        return self._head.item
+        return self._head.data
     def add_last(self, data):
         '''Constructs a Node object from the data input and puts the Node at the end of the linked list'''
         node = Node(data)

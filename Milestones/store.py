@@ -3,6 +3,7 @@ from customer import Customer
 from order import Order
 from order_queue import OrderedQueue
 from stack import Stack
+import copy
 class Store():
     '''The main objects in the milestones, uses all the other classes and represents a store'''
     productsListStore = ()
@@ -51,21 +52,29 @@ class Store():
         return self.orders
     def checkout(self, customer_id: str):
         '''Gets the customers items, creates an order and clears their cart'''
-        if customer_id == "" or self.find_customer(customer_id).get_cart().is_empty():
+        if customer_id == None or self.find_customer(customer_id).get_cart().is_empty():
             return None
         else:
             self.order_count += 1
-            self.orders.append(Order(self, str(self.order_count), self.find_customer(customer_id), ((self.find_customer(customer_id)).get_cart().get_items())))
+            order = Order(str(self.order_count), self.find_customer(customer_id), ((self.find_customer(customer_id)).get_cart().get_items()))
+            self.orders.append(order)
             self.order_queue.enqueue(self.orders[-1])
             self.find_customer(customer_id).get_cart().clear()
+            return order
     def process_next_order(self):
         '''Sets the next order in the Queue to processing and returns it after dequeuing it'''
-        order = self.order_queue.dequeue()
-        order.set_status("PROCESSING")
-        return order
+        if self.order_queue.size() > 0:
+            order = self.order_queue.dequeue()
+            order.set_status("PROCESSING")
+            self.processed.push(order)
+            return order
+        else:
+            return None
     def get_order_history(self):
         '''Returns a list of the orders'''
         l = []
-        for o in self.processed:
-            l.append(o)
+        tstack = copy.deepcopy(self.processed)
+        for i in range(self.processed.size()):
+            l.append(tstack.peek())
+            tstack.pop()
         return l

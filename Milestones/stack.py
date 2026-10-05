@@ -1,4 +1,4 @@
-from Milestones.linked_list import LinkedList
+from linked_list import LinkedList
 class Stack():
     '''Object type used by store that tracks the processed orders'''
     def __init__(self):
