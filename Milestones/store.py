@@ -3,7 +3,6 @@ from customer import Customer
 from order import Order
 from order_queue import OrderQueue
 from stack import Stack
-import copy
 class Store():
     '''The main objects in the milestones, uses all the other classes and represents a store'''
     productsListStore = ()
@@ -14,7 +13,7 @@ class Store():
         self.orders = []
         self.order_queue = OrderQueue()
         self.processed = Stack()
-        self.order_count = 0
+        self.order_count = 1
     def add_product(self, product:Product):
         '''Adds an input product to the store only if the product doesn't already exist'''
         if self.find_product(product.get_id()) is None:
@@ -50,15 +49,18 @@ class Store():
         return self.orders
     def checkout(self, customer_id: str):
         '''Gets the customers items, creates an order and clears their cart'''
-        if customer_id == None or self.find_customer(customer_id).get_cart().is_empty():
+        customer = self.find_customer(customer_id)
+        if customer is None:
             return None
-        else:
-            self.order_count += 1
-            order = Order(str(self.order_count), self.find_customer(customer_id), ((self.find_customer(customer_id)).get_cart().get_items()))
-            self.orders.append(order)
-            self.order_queue.enqueue(self.orders[-1])
-            self.find_customer(customer_id).get_cart().clear()
-            return order
+        cart = customer.get_cart()
+        if cart is None or cart.is_empty():
+            return None
+        order = Order(str(self.order_count), customer, cart.get_items())
+        self.orders.append(order)
+        self.order_count += 1
+        self.order_queue.enqueue(order)
+        cart.clear()
+        return order
     def process_next_order(self):
         '''Sets the next order in the Queue to processing and returns it after dequeuing it'''
         if self.order_queue.size() > 0:
@@ -70,9 +72,9 @@ class Store():
             return None
     def get_order_history(self):
         '''Returns a list of the orders'''
-        l = []
-        tstack = copy.deepcopy(self.processed)
-        for i in range(self.processed.size()):
-            l.append(tstack.peek())
-            tstack.pop()
-        return l
+        history = []
+        for _ in range(self.processed.size()):
+            history.append(self.processed.pop())
+        for order in reversed(history):
+            self.processed.push(order)
+        return history
