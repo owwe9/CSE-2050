@@ -1,11 +1,11 @@
 def recursive_total_price(products):
-    #returns total price of all products as a float(doesn't use loops)
+    '''returns total price of all products as a float(doesn't use loops)'''
     if len(products) == 0:
         return 0.0
     else:
         return products[0]+recursive_total_price(products[1:])
 def fewest_coins(coins, amount):
-    #returns minimun number(int) of coins using top-down memoization
+    '''returns minimun number(int) of coins using top-down memoization'''
     try:
         results == None
     except:
@@ -24,7 +24,7 @@ def fewest_coins(coins, amount):
             results[amount] = min
     return min
 def bubble_sort(products):
-    #sorts products in place in ascending order using bubble sort
+    '''sorts products in place in ascending order using bubble sort'''
     for i in range(len(products)-1):
         swapped = False
         for j in range(len(products)-1-i):
@@ -35,7 +35,7 @@ def bubble_sort(products):
             break
     return products
 def selection_sort(products):
-    #sorts products in place in ascending order using selection sort
+    '''sorts products in place in ascending order using selection sort'''
     for i in range(len(products)-1):
             max = 0
             for j in range(len(products)-i):
@@ -44,14 +44,14 @@ def selection_sort(products):
             if (len(products)-1-i) != max:
                 products[len(products)-1-i], products[max] = products[max], products[len(products)-1-i]
 def insertion_sort(products):
-    #sorts products in place in ascending order using insertion sort
+    '''sorts products in place in ascending order using insertion sort'''
     for i in range(len(products)):
         j = len(products) - 1 - i
         while j < len(products) & products[j] > products[j+1]:
             products[j], products[j+1] = products[j+1], products[j]
             j += 1
 def binary_search(products, product_id):
-    #searched product list for an id and returns the index or -1 if not found
+    '''searched product list for an id and returns the index or -1 if not found'''
     right, left = len(products), 0
     while right - left > 1:
         if product_id == products[0]:
