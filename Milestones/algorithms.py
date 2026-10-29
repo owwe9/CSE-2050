@@ -6,7 +6,23 @@ def recursive_total_price(products):
         return products[0]+recursive_total_price(products[1:])
 def fewest_coins(coins, amount):
     #returns minimun number(int) of coins using top-down memoization
-    
+    try:
+        results == None
+    except:
+        results = {}
+    min = amount
+    if amount in coins:
+        results[amount] = 1
+        return 1
+    if amount in results:
+        return results[amount]
+    new_coins = [c for c in coins if c <= amount]
+    for c in new_coins:
+        num = fewest_coins(coins, amount-c) + 1
+        if num < min:
+            min = num
+            results[amount] = min
+    return min
 def bubble_sort(products):
     #sorts products in place in ascending order using bubble sort
     for i in range(len(products)-1):
