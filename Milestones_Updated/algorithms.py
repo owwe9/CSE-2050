@@ -67,3 +67,9 @@ def binary_search(products, product_id):
         elif product_id == products[mid].get_id():
             return mid
     return -1
+def merge_sort(products):
+    '''sorts product list in place in ascending id order by splitting the list up and merging it back together recursively'''
+def quick_sort(products):
+    '''sorts product list in place in ascending id order by using a pivot to partition the list recursively'''
+def quick_select(products, k):
+    '''returns the kth smallest product by id(or None) by partitioning and recursively searching'''
