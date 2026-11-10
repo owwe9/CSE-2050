@@ -79,6 +79,19 @@ def merge_sort(products):
     merge(products, A, B)
 def quick_sort(products):
     '''sorts product list in place in ascending id order by using a pivot to partition the list recursively'''
+    def sort(low, high):
+        if low<high:
+            p = high
+            i = low-1
+            for j in range(low, high):
+                if products[j] <= products[p]:
+                    i += 1
+                    products[i], products[j] = products[j], products[i]
+            products[i+1], products[high] = products[high], products[i+1]
+            p = i+1
+            sort(low, p-1)
+            sort(p+1, high)
+    sort(0, len(products)-1)
 def quick_select(products, k):
     '''returns the kth smallest product by id(or None) by partitioning and recursively searching'''
     l, r = 0, len(products)
