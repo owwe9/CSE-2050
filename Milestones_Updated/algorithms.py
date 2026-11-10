@@ -69,7 +69,51 @@ def binary_search(products, product_id):
     return -1
 def merge_sort(products):
     '''sorts product list in place in ascending id order by splitting the list up and merging it back together recursively'''
+    l = len(products)
+    if l <= 1:
+        return products
+    m = l//2
+    A, B = products[:m], products[m:]
+    merge_sort(A)
+    merge_sort(B)
+    merge(products, A, B)
 def quick_sort(products):
     '''sorts product list in place in ascending id order by using a pivot to partition the list recursively'''
 def quick_select(products, k):
     '''returns the kth smallest product by id(or None) by partitioning and recursively searching'''
+    l, r = 0, len(products)
+    while l<r:
+        p = partition(products, l, r)
+        if k <= p:
+            r = p
+        elif k == p+1:
+            return products[p]
+        else:
+            l = p+1
+    return products[l]
+def merge(products, A, B):
+    '''used by merge sort as a helper function'''
+    i = j = 0
+    while i < len(A) and j < len(B):
+        if A[i] < B[j]:
+            products[i+j] = A[i]
+            i = i+1
+        else:
+            products[i+j] = B[j]
+            j = j+1
+    products[i+j:] = A[i:] + B[j:]
+def partition(products, i, j):
+    '''used in quick sort and select to as a helper method'''
+    p = j-1
+    j = p-1
+    while i<j:
+        while products[i] < products[p]:
+            i = i+1
+        while i<j and products[j] >= products[p]:
+            j = j-1
+        if i<j:
+            products[i],products[j]=products[j],products[i]
+    if products[i] >= products[p]:
+        products[p],products[i]=products[i],products[p]
+        p = i
+    return p
