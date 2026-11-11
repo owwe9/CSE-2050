@@ -1,3 +1,4 @@
+Milestone 2:
 Worst case run times(O of):
 LinkedList.add_first: O(1)
 LinkedList.add_last: O(1)
@@ -10,6 +11,7 @@ Store.find_product: O(n)
 Store.find_customer: O(n)
 Store.find_order: O(n)
 
+Milestone 3:
 Worst case run times(O of):
 recursive_total_price: O(n^2)
 fewest_coins (memoized): O(kA)
@@ -21,3 +23,15 @@ Store.bubble_sort_products: O(n^2)
 Store.selection_sort_products: O(n^2)
 Store.insertion_sort_products: O(n^2)
 Store.binary_search_product: O(log n)
+
+Milestone 4:
+Worst case of merge_sort: O(nlogn)
+Average case of quick_sort: O(nlogn)
+Worst case of quick_sort: O(n²)
+Average case of quick_select: O(n)
+Worst case of quick_select: O(n²)
+Average case of HashMapping.put: O(1)
+Average case of HashMapping.get: O(1)
+Worst case of HashMapping.get: O(n)
+Runtime of HashMapping.rehash: O(n)
+Worst case of Store.find_product: O(n)
